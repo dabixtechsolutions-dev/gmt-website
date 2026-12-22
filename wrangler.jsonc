@@ -1,0 +1,7 @@
+{
+  // Static site: Cloudflare serves the files in this folder as they are. No build step.
+  "name": "gmt-website",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "." }
+}
