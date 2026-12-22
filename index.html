@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Global Media Trend Concept Ltd | We make brands trend</title>
+<meta name="description" content="Global Media Trend Concept Ltd (GMT) is a media and advertising agency in Accra. We plan, create, buy and manage advertising that gets brands seen and chosen.">
+<meta name="theme-color" content="#0A1B4D">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero-poster.webp">
+<style>
+html,body{background:#0A1B4D}
+:root{
+  /* GMT brand palette (Brand Guidelines v1.0) */
+  --navy:#0A1B4D;--navy2:#0d2160;--blue:#2563FF;--lime:#A3FF12;--grey:#E5E7EB;
+  --f80:rgba(255,255,255,.82);--f60:rgba(255,255,255,.64);--f40:rgba(255,255,255,.42);
+  --line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.24);
+  --ease:cubic-bezier(.22,1,.36,1);--ease2:cubic-bezier(.4,0,.2,1);
+  --pad:clamp(20px,4.4vw,64px);--side:5.5vw;--top:clamp(84px,13vh,122px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{color:#fff;font:400 16px/1.6 Montserrat,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--lime);color:var(--navy)}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
+.label{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--f60)}
+.lime{color:var(--lime)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the Trend Bar: rising parallelogram from the T, always leaning right */
+.bar{display:inline-block;flex:none;width:16px;height:10px;background:var(--lime);clip-path:polygon(20% 0,100% 0,80% 100%,0 100%)}
+.bar.blue{background:var(--blue)}
+.icon{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--navy);color:var(--lime)}
+.icon svg{width:24px;height:24px}
+/* split headings: each word rises out of its own mask */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.wi{display:inline-block;will-change:transform}
+
+/* scroll progress + floating nav */
+.progress{position:fixed;z-index:60;top:0;left:0;right:0;height:3px;background:var(--lime);transform-origin:left;transform:scaleX(0)}
+.navfix{position:fixed;z-index:50;top:12px;left:50%;width:min(1160px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:10px 10px 10px 22px;border-radius:999px;background:rgba(10,27,77,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);
+  transform:translate(-50%,-140%);transition:transform .6s var(--ease)}
+.navfix.on{transform:translate(-50%,0)}
+.navfix img{height:30px;width:auto}
+.navfix .links{gap:28px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:8px 8px 8px 24px;border-radius:999px;font-size:14px;font-weight:600;border:0;cursor:pointer;
+  background:var(--lime);color:var(--navy);transition:background .25s var(--ease2),transform .2s var(--ease2)}
+.btn .arr{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;transition:transform .3s var(--ease)}
+.btn:hover{background:#fff}
+.btn:hover .arr{transform:rotate(-45deg)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--line2);padding-left:20px}
+.btn.ghost .arr{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.sm{min-height:40px;font-size:13px;padding:6px 6px 6px 18px}
+.btn.sm .arr{width:28px;height:28px}
+.tlink{display:inline-flex;align-items:center;gap:8px;min-height:46px;font-size:14px;font-weight:500;color:var(--f80);background-image:linear-gradient(currentColor,currentColor);
+  background-size:0 1px;background-repeat:no-repeat;background-position:0 calc(100% - 11px);transition:background-size .35s var(--ease),color .2s}
+.tlink:hover{background-size:100% 1px;color:#fff}
+.ico{width:14px;height:14px;flex:none}
+.links{display:flex;gap:clamp(18px,2.6vw,40px);font-size:14px;font-weight:500;color:var(--f80)}
+.links a{transition:color .2s}.links a:hover{color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:280vh}
+.pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+/* the video feeds the 3D scene; on its own (no WebGL / reduced motion) it is a dimmed backdrop */
+#heroVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+html.gl #heroVideo{opacity:0;pointer-events:none}
+#gl{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block}
+/* the logo lives in a flat header, never on the tilting glass (brand rule: don't tilt the logo) */
+.topbar{position:absolute;z-index:3;top:0;left:var(--side);right:var(--side);height:var(--top);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.topbar::before{content:"";position:absolute;z-index:-1;inset:0 calc(-1 * var(--side)) -40px;background:linear-gradient(180deg,rgba(10,27,77,.95) 30%,rgba(10,27,77,0));pointer-events:none}
+.logo img{height:clamp(36px,4.2vw,44px);width:auto}
+.stage{position:absolute;inset:0;z-index:1;perspective:var(--persp,1800px)}
+.block{position:absolute;left:var(--side);right:var(--side);top:var(--top);bottom:7vh;transform-origin:50% 50%}
+.panel{position:absolute;inset:0;border-radius:20px;background:rgba(13,33,96,.82);border:1px solid var(--line);
+  padding:clamp(22px,5.4%,88px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-shadow:0 1px 20px rgba(6,16,48,.5)}
+html.gl .panel{background:transparent;border-color:transparent}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:clamp(16px,2.6vh,28px);color:var(--f80)}
+h1{font-weight:800;font-size:clamp(40px,6.8vw,112px);line-height:.98;letter-spacing:-.035em}
+h1 .ln{display:block;white-space:nowrap}
+.sub{margin-top:clamp(18px,3vh,30px);max-width:36rem;font-size:clamp(15px,1.15vw,18px);font-weight:500;color:var(--f80)}
+.ctas{margin-top:clamp(22px,3.6vh,38px);display:flex;align-items:center;gap:28px;flex-wrap:wrap;text-shadow:none}
+.corner{position:absolute;bottom:clamp(16px,3.4%,32px);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--f60)}
+.corner.l{left:clamp(22px,5.4%,88px)}.corner.r{right:clamp(22px,3.4%,40px);display:flex;align-items:center;gap:10px}
+/* what the broken glass reveals */
+.reveal{position:absolute;z-index:2;inset:auto var(--side) 9vh;display:none;flex-direction:column;align-items:flex-start;gap:22px;opacity:0;pointer-events:none}
+html.gl .reveal{display:flex}
+.reveal h2{font-size:clamp(38px,5.6vw,92px);max-width:13ch;text-shadow:0 2px 40px rgba(6,16,48,.6)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(10,27,77,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
+.shade{position:absolute;z-index:1;inset:0;background:linear-gradient(0deg,rgba(10,27,77,.88),rgba(10,27,77,0) 55%);opacity:0;pointer-events:none}
+.rise{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0) * .1s + .45s)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media (hover:none){.rise{animation:none}} /* phones: show the hero at once, no entrance */
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--blue);overflow:hidden;padding:18px 0}
+.track{display:flex;width:max-content}
+.track span{display:flex;align-items:center;gap:26px;padding-right:26px;font-size:clamp(17px,1.9vw,26px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;text-transform:uppercase}
+
+/* ---------- sections ---------- */
+section{position:relative;padding:clamp(96px,12vw,170px) var(--pad)}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:clamp(40px,5.5vw,80px);flex-wrap:wrap}
+.kicker{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+h2{font-weight:800;font-size:clamp(34px,4.8vw,68px);line-height:1.02;letter-spacing:-.035em}
+.headnote{max-width:24rem;color:var(--f60);font-size:15px}
+.obj{height:auto;max-width:100%}
+.float{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+
+/* clients: monochrome wall */
+.clients{padding-block:clamp(80px,9vw,130px)}
+.clients .head{justify-content:center;text-align:center;margin-bottom:clamp(32px,4vw,56px)}
+.clients .kicker{justify-content:center}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cell{height:clamp(110px,11vw,150px);display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px}
+.cell img{max-width:min(74%,210px);max-height:72px;width:auto;height:auto;object-fit:contain;opacity:.75;transition:opacity .35s,transform .45s var(--ease)}
+.cell:hover img{opacity:1;transform:scale(1.06)}
+.cell.next{color:var(--f60);font-size:13px;font-weight:600;gap:6px;text-align:center;transition:background .3s,color .3s}
+.cell.next b{display:block;color:#fff;font-size:15px}
+.cell.next:hover{background:var(--lime);color:var(--navy)}.cell.next:hover b{color:var(--navy)}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(30px,5vw,80px);align-items:center}
+.statement{font-size:clamp(28px,3.4vw,50px);line-height:1.15;letter-spacing:-.03em;font-weight:800}
+.statement .sw{--f:0;color:color-mix(in srgb,#fff calc(var(--f) * 100%),#2b3d78)}
+.vision{margin-top:28px;font-size:16px;font-weight:500;color:var(--f80);max-width:34rem}
+.vision b{color:#fff;font-weight:600}
+.about .obj{width:clamp(220px,24vw,320px);justify-self:center;align-self:center}
+.values{grid-column:1/-1;margin-top:clamp(40px,5vw,70px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.val{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;transition:background .3s,border-color .3s}
+.val:hover{background:rgba(255,255,255,.04);border-color:var(--line2)}
+.val .icon{width:42px;height:42px;background:var(--blue);color:#fff}
+.val .icon svg{width:20px;height:20px}
+.val b{display:block;font-size:15px;font-weight:800}
+.val small{font-size:13px;color:var(--f60)}
+
+/* services (Cloud Grey) */
+.light{background:var(--grey);color:var(--navy)}
+.light .label{color:rgba(10,27,77,.6)}
+.light .headnote{color:rgba(10,27,77,.72)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{position:relative;background:#fff;border-radius:28px;padding:22px 26px 30px;display:flex;flex-direction:column;transition:box-shadow .45s,translate .45s var(--ease)}
+.card:hover{translate:0 -8px;box-shadow:0 26px 50px rgba(10,27,77,.14)}
+.card .stagebox{position:relative;height:190px;border-radius:20px;background:linear-gradient(180deg,#eef0f5,#f8f9fb);display:grid;place-items:center;margin-bottom:24px;overflow:hidden}
+.card .stagebox::after{content:"";position:absolute;left:50%;bottom:16px;width:44%;height:14px;border-radius:50%;background:rgba(10,27,77,.12);filter:blur(8px);translate:-50% 0}
+.card .stagebox img{position:relative;z-index:1;height:150px;width:auto;transition:scale .6s var(--ease)}
+.card:hover .stagebox img{scale:1.08}
+.card .n{position:absolute;top:36px;left:40px;font-size:12px;font-weight:600;letter-spacing:.14em;color:rgba(10,27,77,.4);z-index:2}
+.card h3{font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.card p{margin-top:8px;font-size:14.5px;color:rgba(10,27,77,.72)}
+.card ul{margin-top:16px;list-style:none;display:grid;gap:8px}
+.card li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.card li .bar{width:12px;height:8px;background:var(--blue)}
+.card small{display:block;margin-top:14px;font-size:12px;font-weight:600;color:rgba(10,27,77,.5)}
+.also{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.also .label{margin-right:6px}
+.also span:not(.label){padding:10px 16px;border-radius:999px;background:#fff;font-size:13px;font-weight:600;border:1px solid rgba(10,27,77,.08)}
+
+/* work: branded mockups, scrolled sideways on desktop */
+.work{padding:0;overflow:hidden}
+.work-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(90px,10vw,130px) 0 clamp(60px,7vw,90px)}
+.work .head{padding:0 var(--pad);max-width:calc(1240px + 2 * var(--pad));width:100%;margin-inline:auto}
+.rail{display:flex;gap:20px;padding:0 var(--pad);width:max-content;will-change:transform}
+.mock{position:relative;flex:none;height:clamp(300px,52vh,520px);border-radius:26px;overflow:hidden;background:var(--navy2)}
+.mock img{height:100%;width:auto;max-width:none;object-fit:cover;transition:scale .9s var(--ease)}
+.mock:hover img{scale:1.04}
+.mock figcaption{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mock .chip b{font-weight:800}
+
+/* process */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.steps .line{position:absolute;left:26px;right:26px;top:26px;height:2px;background:linear-gradient(90deg,var(--lime),var(--blue));transform-origin:left;transform:scaleX(0)}
+.step .icon{position:relative;background:var(--lime);color:var(--navy);box-shadow:0 0 0 8px var(--navy)}
+.step .label{display:block;margin:26px 0 8px}
+.step h3{font-weight:800;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em}
+.step p{margin-top:8px;color:var(--f60);font-size:15px;max-width:18rem}
+.process .head{position:relative}
+.process .head .obj{width:clamp(64px,6vw,92px);align-self:flex-end;margin-bottom:6px}
+
+/* contact on the Trend Curve */
+.contact{overflow:hidden;background:var(--navy) url(assets/GMT_Trend-Curve_16x9_landscape.svg) right bottom/cover no-repeat}
+.contact .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,110px);align-items:start}
+.contact h2{font-size:clamp(40px,5.4vw,80px)}
+.contact .lead{margin-top:26px;color:var(--f80);max-width:26rem;font-weight:500}
+.reach{margin-top:clamp(32px,4vw,52px);display:grid;gap:18px;list-style:none}
+.reach li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center}
+.reach .icon{width:44px;height:44px;background:rgba(255,255,255,.08)}
+.reach .icon svg{width:20px;height:20px}
+.reach .label{display:block;margin-bottom:2px}
+.reach a,.reach address{font-style:normal;font-size:16px;font-weight:600;line-height:1.45;color:#fff}
+.reach a{background-image:linear-gradient(var(--lime),var(--lime));background-size:0 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .35s var(--ease)}
+.reach a:hover{background-size:100% 2px}
+form{position:relative;display:grid;gap:14px;background:var(--navy);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,2.6vw,38px)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--f60)}
+input,select,textarea{width:100%;min-height:52px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:15px;font-weight:500;letter-spacing:0;transition:border-color .2s,background .2s;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ccc' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
+select option{background:var(--navy)}
+textarea{min-height:130px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--line2)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime);background:rgba(255,255,255,.08)}
+form .btn{justify-self:start;margin-top:8px}
+.sent{font-size:15px;font-weight:500;display:none;align-items:center;gap:10px}
+form.done .sent{display:flex}
+
+footer{padding:44px var(--pad) 48px;background:#081640}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--f60)}
+footer img{height:34px;width:auto}
+footer nav{display:flex;gap:28px;flex-wrap:wrap}
+footer a:hover{color:#fff}
+
+@media (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){
+  .links{display:none}
+  .about .wrap,.contact .wrap{grid-template-columns:1fr}
+  .about .obj{width:min(46vw,200px);order:-1;justify-self:start}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}.steps .line{display:none}
+}
+@media (max-width:760px){
+  :root{--side:12px;--top:76px}
+  .hero{height:240vh}
+  .topbar{left:18px;right:12px}
+  .topbar .btn{display:none}
+  .block{bottom:12px}
+  .panel{justify-content:flex-end;padding:24px 22px 60px}
+  h1 .ln{white-space:normal}
+  .corner.l{left:22px}.corner.r{display:none}
+  .reveal{inset:auto 20px 7vh}
+  .navfix{padding:8px 8px 8px 16px}.navfix img{height:26px}
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards,.values,.steps{grid-template-columns:1fr}
+  .card .stagebox{height:170px}
+  .process .head .obj{position:absolute;right:0;top:-6px;width:58px;margin:0}
+  /* mockups swipe sideways on phones */
+  .work-pin{min-height:0}
+  .rail{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}
+  .rail::-webkit-scrollbar{display:none}
+  .mock{height:62vw;min-height:240px;scroll-snap-align:center}
+  .contact{background-image:url(assets/GMT_Trend-Curve_9x16_portrait.svg)}
+  .f2{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .rise,.float{animation:none}
+  .statement .sw{--f:1!important}
+  .steps .line{transform:none}
+  .hero{height:100vh}
+  .rail{width:auto;overflow-x:auto}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Global Media Trend Concept Ltd","alternateName":"GMT","description":"Media and advertising agency: advertising strategy, media planning and buying, out-of-home and display, creative campaigns, digital and performance.","email":"globalmediatrend@gmail.com","telephone":"+233256097679","address":{"@type":"PostalAddress","streetAddress":"Nii Martey Tsuru, Spintex","addressLocality":"Accra","addressRegion":"Greater Accra Region","addressCountry":"GH"}}
+</script>
+</head>
+<body>
+
+<!-- brand icon set: solid glyphs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 3h15A2.5 2.5 0 0 1 22 5.5v9.5a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4h-.5A2.5 2.5 0 0 1 2 15V5.5A2.5 2.5 0 0 1 4.5 3Z"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><path fill="currentColor" d="M8 1.5h8a1.5 1.5 0 0 1 1.5 1.5v1H19a2 2 0 0 1 2 2v14.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1.5V3A1.5 1.5 0 0 1 8 1.5Zm-1 9.5v2h10v-2Zm0 4.5v2h7v-2Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1a11 11 0 1 0 11 11A11 11 0 0 0 12 1ZM9.5 7.5 17 12l-7.5 4.5Z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path fill="currentColor" d="M3 18.5 9.5 12l4 4L19 10.5V14h2.5V6.5H14V9h3.5l-4 4-4-4L1.2 17.3Z"/><rect fill="currentColor" x="2" y="20" width="20" height="2.2" rx="1.1"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5a7.5 7.5 0 0 0-4.5 13.5c.6.5 1 1.2 1 2v.5h7V17c0-.8.4-1.5 1-2A7.5 7.5 0 0 0 12 1.5ZM8.5 19h7v1a2.5 2.5 0 0 1-2.5 2.5h-2A2.5 2.5 0 0 1 8.5 20Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 3 4.6v6.1c0 5.6 3.8 10.4 9 12.3 5.2-1.9 9-6.7 9-12.3V4.6Zm-1.4 15.1-4-4 1.8-1.8 2.2 2.2 5-5 1.8 1.8Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 1 4 13.5h6.5L9.5 23 20 9.5h-6.5Z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle fill="currentColor" cx="8" cy="7" r="4"/><circle fill="currentColor" cx="17" cy="8" r="3.2"/><path fill="currentColor" d="M1 20.5C1 16.4 4.1 13 8 13s7 3.4 7 7.5V22H1Zm15.5 1.5v-1.5a9 9 0 0 0-1.9-5.6A5.6 5.6 0 0 1 23 19.6V22Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3.5 4h17A2.5 2.5 0 0 1 23 6.5v.4l-11 6.9L1 6.9v-.4A2.5 2.5 0 0 1 3.5 4ZM1 9.3l11 6.8 11-6.8v8.2A2.5 2.5 0 0 1 20.5 20h-17A2.5 2.5 0 0 1 1 17.5Z"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 1.8 9.4 6a1.6 1.6 0 0 1-.3 2.1L7.4 9.6a12.6 12.6 0 0 0 7 7l1.5-1.7a1.6 1.6 0 0 1 2.1-.3l4.2 2.8a1.6 1.6 0 0 1 .5 2.1l-1.2 2.1a3 3 0 0 1-3.2 1.4C10.1 21.4 2.6 13.9 1 5.7a3 3 0 0 1 1.4-3.2L4.5 1.3a1.6 1.6 0 0 1 2.1.5Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1a8 8 0 0 0-8 8c0 5.6 8 14 8 14s8-8.4 8-14a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 3-3 3 3 0 0 1-3 3Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="navfix" id="navfix" aria-label="Quick">
+  <a href="#top"><img src="assets/GMT_Horizontal-Logo_reversed.svg" alt="Global Media Trend Concept Ltd" width="141" height="30"></a>
+  <div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#clients">Clients</a><a href="#contact">Contact</a></div>
+  <a class="btn sm" href="#contact">Start a campaign <span class="arr"><svg class="ico"><use href="#i-arrow"/></svg></span></a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="pin">
+    <video id="heroVideo" muted loop playsinline preload="auto" poster="assets/img/hero-poster.webp" aria-hidden="true">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="shade" id="shade"></div>
+    <nav class="topbar rise" style="--i:0" aria-label="Main" id="topbar">
+      <a class="logo" href="#top"><img src="assets/GMT_Horizontal-Logo_reversed.svg" alt="Global Media Trend Concept Ltd" width="207" height="44"></a>
+      <div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#clients">Clients</a><a href="#contact">Contact</a></div>
+      <a class="btn ghost" href="#contact">Start a campaign <span class="arr"><svg class="ico"><use href="#i-arrow"/></svg></span></a>
+    </nav>
+    <div class="stage">
+      <div class="block" id="block">
+        <div class="panel">
+          <p class="label eyebrow rise" style="--i:1"><span class="bar"></span>Media and advertising agency · Accra</p>
+          <h1 class="rise" style="--i:2"><span class="ln">We make brands</span><span class="ln lime">trend.</span></h1>
+          <p class="sub rise" style="--i:3">We plan, create, buy and manage advertising that gets brands seen and chosen, on billboards, screens, radio, TV and online.</p>
+          <div class="ctas rise" style="--i:4">
+            <a class="btn" href="#contact">Start a campaign <span class="arr"><svg class="ico"><use href="#i-arrow"/></svg></span></a>
+            <a class="tlink" href="#services">See what we do <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          </div>
+          <span class="corner l rise" style="--i:5">Ideas that trend. Results that last.</span>
+          <span class="corner r rise" style="--i:5"><span class="bar"></span>Scroll to break the frame</span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" id="reveal">
+      <p class="label kicker" style="margin:0;color:var(--f80)"><span class="bar"></span>Out-of-home · Broadcast · Digital</p>
+      <h2>Seen on every street, screen and <span class="lime">feed.</span></h2>
+      <div class="chips"><span class="chip"><span class="bar"></span>Billboards &amp; LED</span><span class="chip"><span class="bar"></span>TV &amp; radio</span><span class="chip"><span class="bar"></span>Social &amp; search</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="marquee" aria-hidden="true">
+    <div class="track" id="mtrack">
+      <span>Advertising strategy <i class="bar"></i> Media planning &amp; buying <i class="bar"></i> Out-of-home &amp; display <i class="bar"></i> Creative campaigns <i class="bar"></i> Digital &amp; performance <i class="bar"></i></span>
+      <span>Advertising strategy <i class="bar"></i> Media planning &amp; buying <i class="bar"></i> Out-of-home &amp; display <i class="bar"></i> Creative campaigns <i class="bar"></i> Digital &amp; performance <i class="bar"></i></span>
+    </div>
+  </div>
+
+  <section class="clients" id="clients" aria-labelledby="w-title">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="label kicker fade"><span class="bar"></span>Our clients</p>
+          <h2 id="w-title" class="split">Brands we’ve worked with</h2>
+        </div>
+      </div>
+      <div class="wall">
+        <div class="cell"><img src="assets/clients/twellium-mono.png" alt="Twellium Industrial Company Ltd" loading="lazy"></div>
+        <div class="cell"><img src="assets/clients/halabi-mono.png" alt="Halabi" loading="lazy"></div>
+        <div class="cell"><img src="assets/clients/marinas-mono.png" alt="Marina’s Restaurant" loading="lazy"></div>
+        <div class="cell"><img src="assets/clients/le-pavillon-mono.png" alt="Le Pavillon Restaurant" loading="lazy"></div>
+        <div class="cell"><img src="assets/clients/vixies-mono.png" alt="Vixie’s Delicacies" loading="lazy"></div>
+        <div class="cell"><img src="assets/clients/li-beirut-mono.png" alt="Li Beirut Lebanese Restaurant" loading="lazy"></div>
+        <div class="cell"><img src="assets/clients/my-crypto-bet-mono.png" alt="My Crypto Bet" loading="lazy"></div>
+        <a class="cell next" href="#contact"><span><b>Your brand next?</b>Start a campaign →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="m-title">
+    <div class="wrap">
+      <div>
+        <p class="label kicker fade"><span class="bar"></span>Our mission</p>
+        <h2 class="sr" id="m-title">Our mission</h2>
+        <p class="statement" id="statement">We plan and run advertising that grows brands, and we build our own platforms with the same discipline.</p>
+        <p class="vision fade"><b>Our vision:</b> to be Africa’s leading advertising and digital platforms company, trusted by brands and their customers.</p>
+      </div>
+      <img class="obj float" data-speed="-.1" src="assets/3d/megaphone.webp" alt="" width="640" height="546" loading="lazy">
+      <div class="values">
+        <div class="val drop"><span class="icon"><svg><use href="#i-bulb"/></svg></span><div><b>Creativity</b><small>Fresh ideas, boldly executed</small></div></div>
+        <div class="val drop"><span class="icon"><svg><use href="#i-shield"/></svg></span><div><b>Integrity</b><small>Honest work, transparent results</small></div></div>
+        <div class="val drop"><span class="icon"><svg><use href="#i-bolt"/></svg></span><div><b>Impact</b><small>Every campaign is measured</small></div></div>
+        <div class="val drop"><span class="icon"><svg><use href="#i-people"/></svg></span><div><b>Collaboration</b><small>We win together with clients</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="services" aria-labelledby="s-title">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="label kicker fade"><span class="bar blue"></span>What we do</p>
+          <h2 id="s-title" class="split">Advertising, end to end</h2>
+        </div>
+        <p class="headnote fade">From the first insight to the last billboard, one team plans, makes and measures the work.</p>
+      </div>
+      <div class="cards">
+        <article class="card drop"><span class="n">01</span><div class="stagebox"><img class="float" src="assets/3d/strategy.webp" alt="" loading="lazy"></div>
+          <h3>Advertising strategy</h3><p>Audience insight, positioning and campaign planning.</p>
+          <ul><li><i class="bar"></i>Audience &amp; market insight</li><li><i class="bar"></i>Brand positioning</li><li><i class="bar"></i>Campaign plans &amp; budgets</li></ul></article>
+        <article class="card drop"><span class="n">02</span><div class="stagebox"><img class="float" style="animation-delay:-1s" src="assets/3d/media.webp" alt="" loading="lazy"></div>
+          <h3>Media planning &amp; buying</h3><p>The right channels, at the right price, at scale.</p>
+          <ul><li><i class="bar"></i>TV &amp; radio airtime</li><li><i class="bar"></i>Print &amp; online placements</li><li><i class="bar"></i>Rate negotiation &amp; scheduling</li></ul></article>
+        <article class="card drop"><span class="n">03</span><div class="stagebox"><img class="float" style="animation-delay:-2s" src="assets/3d/ooh.webp" alt="" loading="lazy"></div>
+          <h3>Out-of-home &amp; display</h3><p>Billboards, LED screens, transit and mall media.</p>
+          <ul><li><i class="bar"></i>Billboards &amp; LED screens</li><li><i class="bar"></i>Transit &amp; mall media</li><li><i class="bar"></i>Site selection &amp; checks</li></ul></article>
+        <article class="card drop"><span class="n">04</span><div class="stagebox"><img class="float" style="animation-delay:-3s" src="assets/3d/creative.webp" alt="" loading="lazy"></div>
+          <h3>Creative campaigns</h3><p>Ideas, design and production that get noticed.</p>
+          <ul><li><i class="bar"></i>Concepts &amp; copywriting</li><li><i class="bar"></i>Design &amp; photography</li><li><i class="bar"></i>TV, radio &amp; video ads</li></ul></article>
+        <article class="card drop"><span class="n">05</span><div class="stagebox"><img class="float" style="animation-delay:-4s" src="assets/3d/digital.webp" alt="" loading="lazy"></div>
+          <h3>Digital &amp; performance</h3><p>Social, search and paid media that convert.</p>
+          <ul><li><i class="bar"></i>Social media management</li><li><i class="bar"></i>Paid social &amp; search</li><li><i class="bar"></i>Influencer campaigns</li></ul></article>
+        <article class="card drop"><span class="n">06</span><div class="stagebox"><img class="float" style="animation-delay:-5s" src="assets/3d/platform.webp" alt="" loading="lazy"></div>
+          <h3>Platform operations</h3><p>We own and run our own products, led by My Crypto Bet.</p>
+          <ul><li><i class="bar"></i>Product marketing</li><li><i class="bar"></i>Operations &amp; support</li><li><i class="bar"></i>Growth &amp; retention</li></ul><small>18+ only. Please play responsibly.</small></article>
+      </div>
+      <div class="also fade"><span class="label">Also ask us about</span><span>PR &amp; press</span><span>Brand activations</span><span>Event coverage</span><span>Brand identity</span><span>Market research</span><span>Radio jingles</span></div>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="k-title">
+    <div class="work-pin">
+      <div class="head">
+        <div>
+          <p class="label kicker fade"><span class="bar"></span>What we make</p>
+          <h2 id="k-title" class="split">Brands, built to be seen</h2>
+        </div>
+        <p class="headnote fade">Billboards, brand identities, merchandise, print and digital ads, all made to one standard.</p>
+      </div>
+      <div class="rail" id="rail">
+        <figure class="mock"><img src="assets/work/billboard.webp" alt="GMT billboard reading We make brands trend beside a highway" loading="lazy" width="1500" height="844"><figcaption><span class="chip"><span class="bar"></span><b>Out-of-home</b></span></figcaption></figure>
+        <figure class="mock"><img src="assets/work/cards.webp" alt="Navy and white GMT business cards" loading="lazy" width="1500" height="1125"><figcaption><span class="chip"><span class="bar"></span><b>Brand identity</b></span></figcaption></figure>
+        <figure class="mock"><img src="assets/work/shelter.webp" alt="Backlit GMT bus shelter poster at night" loading="lazy" width="1125" height="1500"><figcaption><span class="chip"><span class="bar"></span><b>Transit media</b></span></figcaption></figure>
+        <figure class="mock"><img src="assets/work/polo.webp" alt="Navy GMT polo shirt with lime trim" loading="lazy" width="1200" height="1500"><figcaption><span class="chip"><span class="bar"></span><b>Merchandise</b></span></figcaption></figure>
+        <figure class="mock"><img src="assets/work/giftbox.webp" alt="GMT corporate gift box with bottle, notebook and pen" loading="lazy" width="1500" height="1500"><figcaption><span class="chip"><span class="bar"></span><b>Corporate gifts</b></span></figcaption></figure>
+        <figure class="mock"><img src="assets/work/brochure.webp" alt="GMT company profile brochures" loading="lazy" width="1500" height="1125"><figcaption><span class="chip"><span class="bar"></span><b>Print</b></span></figcaption></figure>
+        <figure class="mock"><img src="assets/work/social.webp" alt="GMT social media ad on a smartphone" loading="lazy" width="1200" height="1500"><figcaption><span class="chip"><span class="bar"></span><b>Digital ads</b></span></figcaption></figure>
+        <figure class="mock"><img src="assets/work/van.webp" alt="White van branded with the GMT logo and trend curve" loading="lazy" width="1500" height="844"><figcaption><span class="chip"><span class="bar"></span><b>Fleet branding</b></span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process" aria-labelledby="p-title">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="label kicker fade"><span class="bar"></span>How we work</p>
+          <h2 id="p-title" class="split">How a campaign runs</h2>
+        </div>
+        <img class="obj float" src="assets/3d/trend.webp" alt="" width="622" height="640" loading="lazy">
+      </div>
+      <div class="steps" id="steps">
+        <span class="line" id="stepline"></span>
+        <div class="step drop"><span class="icon"><svg><use href="#i-chat"/></svg></span><span class="label">Step 01</span><h3>Brief</h3><p>Tell us the goal, the audience and the budget.</p></div>
+        <div class="step drop"><span class="icon"><svg><use href="#i-plan"/></svg></span><span class="label">Step 02</span><h3>Plan</h3><p>We map the channels, timing and costs for your sign-off.</p></div>
+        <div class="step drop"><span class="icon"><svg><use href="#i-play"/></svg></span><span class="label">Step 03</span><h3>Create &amp; launch</h3><p>We make the work, book the space and go live.</p></div>
+        <div class="step drop"><span class="icon"><svg><use href="#i-up"/></svg></span><span class="label">Step 04</span><h3>Measure</h3><p>We track the results and report back in plain words.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="c-title">
+    <div class="wrap">
+      <div>
+        <h2 id="c-title" class="split">Ready to make your brand <span class="lime">trend?</span></h2>
+        <p class="lead fade">Tell us what you are launching and who it is for. We will come back with a plan to get it seen.</p>
+        <ul class="reach">
+          <li class="drop"><span class="icon"><svg><use href="#i-mail"/></svg></span><div><span class="label">Email</span><a href="mailto:globalmediatrend@gmail.com">globalmediatrend@gmail.com</a></div></li>
+          <li class="drop"><span class="icon"><svg><use href="#i-call"/></svg></span><div><span class="label">Call</span><a href="tel:+233256097679">+233 25 609 7679</a></div></li>
+          <li class="drop"><span class="icon"><svg><use href="#i-pin"/></svg></span><div><span class="label">Visit</span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=Nii+Martey+Tsuru+Spintex+Accra+Ghana" target="_blank" rel="noopener">Nii Martey Tsuru, Spintex<br>Accra, Greater Accra Region, Ghana</a><br><span style="font-weight:500;color:var(--f60)">GhanaPost GPS: GZ-282-3876</span></address></div></li>
+        </ul>
+      </div>
+      <form class="fade" id="form">
+        <div class="f2">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="f2">
+          <label>Company<input name="company" autocomplete="organization"></label>
+          <label>What do you need?
+            <select name="service">
+              <option>A full campaign</option><option>Advertising strategy</option><option>Media planning &amp; buying</option><option>Out-of-home &amp; display</option><option>Creative campaigns</option><option>Digital &amp; performance</option><option>Branding &amp; merchandise</option><option>Not sure yet</option>
+            </select>
+          </label>
+        </div>
+        <label>Tell us about it<textarea name="message" required></textarea></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button class="btn" type="submit">Send brief <span class="arr"><svg class="ico"><use href="#i-arrow"/></svg></span></button>
+        <p class="sent" role="status"><span class="bar"></span><span></span></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/GMT_Horizontal-Logo_reversed.svg" alt="Global Media Trend Concept Ltd" width="160" height="34">
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#clients">Clients</a><a href="#contact">Contact</a><a href="#top">Back to top ↑</a></nav>
+    <span><a href="mailto:globalmediatrend@gmail.com">globalmediatrend@gmail.com</a> · <a href="tel:+233256097679">+233 25 609 7679</a><br>© Global Media Trend Concept Ltd · Spintex, Accra, Ghana</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // safety net: if the entrance animations stall while the 3D scene boots, show the hero anyway
+  setTimeout(() => document.getAnimations().forEach(a => a.animationName === 'rise' && a.finish()), 1800);
+
+  // mission: words fill from navy-grey to white as you read down
+  const st = document.getElementById('statement');
+  st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span class="sw">${w}</span>`).join(' ');
+  const sw = [...st.querySelectorAll('.sw')];
+  const fill = () => {
+    const r = st.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+    const head = p * (sw.length + 3);
+    sw.forEach((w, i) => w.style.setProperty('--f', Math.min(1, Math.max(0, (head - i) / 3)).toFixed(3)));
+  };
+  addEventListener('scroll', fill, {passive: true}); addEventListener('resize', fill); fill();
+
+  // floating nav + progress line
+  const nav = document.getElementById('navfix'), hero = document.getElementById('top'), bar = document.getElementById('progress');
+  const onScroll = () => {
+    nav.classList.toggle('on', hero.getBoundingClientRect().bottom < 60);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  };
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // briefs go to the GMT inbox through FormSubmit (formsubmit.co); the first one triggers a one-time activation email
+  const form = document.getElementById('form'), btn = form.querySelector('button'), msg = form.querySelector('.sent span:last-child');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(form));
+    if (f._honey) return; // bot filled the hidden field
+    btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/globalmediatrend@gmail.com', {
+        method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({...f, _subject: `New brief: ${f.service} from ${f.name}${f.company ? ' (' + f.company + ')' : ''}`, _template: 'table', _captcha: 'false'})
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || res.status);
+      msg.textContent = `Thanks, ${f.name.split(' ')[0]}. Your brief is in, and we will be in touch soon.`;
+      form.reset();
+    } catch (err) {
+      msg.innerHTML = 'Sorry, that did not send. Please email <a href="mailto:globalmediatrend@gmail.com" style="text-decoration:underline">globalmediatrend@gmail.com</a> or call <a href="tel:+233256097679" style="text-decoration:underline">+233 25 609 7679</a>.';
+      btn.disabled = false;
+    }
+    btn.firstChild.textContent = 'Send brief ';
+    form.classList.add('done');
+  });
+
+  // ---------- scroll choreography (GSAP). Without GSAP or with reduced motion, everything simply stays visible ----------
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // headings: each word rises out of its own mask
+  const split = el => {
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) return frag.append(t);
+          const w = document.createElement('span'); w.className = 'w';
+          const i = document.createElement('span'); i.className = 'wi'; i.textContent = t;
+          w.append(i); frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(el); return el.querySelectorAll('.wi');
+  };
+  document.querySelectorAll('.split').forEach(h => {
+    gsap.from(split(h), {yPercent: 115, rotate: 4, duration: 1, ease: 'expo.out', stagger: .06, scrollTrigger: {trigger: h, start: 'top 88%'}});
+  });
+  gsap.utils.toArray('.fade').forEach(el => gsap.from(el, {y: 30, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 90%'}}));
+
+  // cards and items fall in from above, slightly tilted, and settle
+  ScrollTrigger.batch('.drop', {start: 'top 92%', once: true,
+    onEnter: els => gsap.fromTo(els, {y: -110, rotate: i => (i % 2 ? 5 : -5), opacity: 0}, {y: 0, rotate: 0, opacity: 1, duration: 1.1, ease: 'back.out(1.5)', stagger: .1, overwrite: true})});
+  gsap.set('.drop', {opacity: 0});
+
+  // client logos fade up one by one
+  gsap.from('.cell', {opacity: 0, y: 24, duration: .8, ease: 'power3.out', stagger: .07, scrollTrigger: {trigger: '.wall', start: 'top 85%'}});
+
+  // 3D objects drift against the scroll
+  gsap.utils.toArray('[data-speed]').forEach(el => gsap.to(el, {yPercent: parseFloat(el.dataset.speed) * 100, ease: 'none', scrollTrigger: {trigger: el, start: 'top bottom', end: 'bottom top', scrub: true}}));
+  gsap.utils.toArray('.stagebox img').forEach(el => gsap.fromTo(el, {rotate: -6}, {rotate: 6, ease: 'none', scrollTrigger: {trigger: el, start: 'top bottom', end: 'bottom top', scrub: true}}));
+
+  // the process line draws across as the steps arrive
+  gsap.to('#stepline', {scaleX: 1, ease: 'none', scrollTrigger: {trigger: '#steps', start: 'top 80%', end: 'top 35%', scrub: true}});
+
+  // marquee: steady drift that speeds up with scroll velocity
+  const mt = document.getElementById('mtrack');
+  const loop = gsap.to(mt, {xPercent: -50, duration: 40, ease: 'none', repeat: -1});
+  ScrollTrigger.create({onUpdate: s => { gsap.to(loop, {timeScale: 1 + Math.min(6, Math.abs(s.getVelocity()) / 300), duration: .2, overwrite: true}); gsap.to(loop, {timeScale: 1, duration: 1.2, delay: .25}); }});
+
+  // work: pinned, the mockups slide sideways as you scroll down (desktop and tablet only)
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 761px)', () => {
+    const rail = document.getElementById('rail');
+    const dist = () => Math.max(0, rail.scrollWidth - innerWidth);
+    gsap.to(rail, {x: () => -dist(), ease: 'none', scrollTrigger: {trigger: '#work', pin: true, start: 'top top', end: () => '+=' + dist(), scrub: 1, invalidateOnRefresh: true}});
+  });
+  mm.add('(max-width: 760px)', () => {
+    gsap.from('.mock', {opacity: 0, x: 60, duration: .9, ease: 'power3.out', stagger: .08, scrollTrigger: {trigger: '#rail', start: 'top 85%'}});
+  });
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = document.getElementById('gl');
+const block = document.getElementById('block');
+const hero = document.getElementById('top');
+const reveal = document.getElementById('reveal');
+const shade = document.getElementById('shade');
+const video = document.getElementById('heroVideo');
+const stage = block.parentElement;
+
+let renderer = null;
+if (!reduce) try { renderer = new THREE.WebGLRenderer({canvas, antialias: true}); } catch {}
+if (!renderer) { canvas.remove(); if (!reduce) video.play().catch(() => {}); } // static, styled HTML hero over the dimmed video
+else boot();
+
+function boot() {
+root.classList.add('gl');
+const touch = !matchMedia('(hover: hover)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 2)); // phones: lighter GPU load
+renderer.setClearColor(0x0A1B4D, 1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .55;
+const key = new THREE.DirectionalLight(0xe4ecff, 1.3); key.position.set(-1, 1.2, 1.4); scene.add(key);
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 20000);
+const group = new THREE.Group(); scene.add(group);
+
+// the billboard film lives behind the glass: frosted through the shards, sharp in the cracks, whole once the glass breaks
+const BGZ = 420;
+const poster = new THREE.TextureLoader().load('assets/img/hero-poster.webp');
+poster.colorSpace = THREE.SRGBColorSpace;
+const bgMat = new THREE.MeshBasicMaterial({map: poster, toneMapped: false});
+const bg = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bgMat);
+bg.position.z = -BGZ; scene.add(bg);
+const useVideo = () => {
+  if (bgMat.map.isVideoTexture) return;
+  const vt = new THREE.VideoTexture(video); vt.colorSpace = THREE.SRGBColorSpace;
+  bgMat.map = vt; bgMat.needsUpdate = true;
+};
+video.addEventListener('playing', useVideo);
+video.play().catch(() => {}); // the poster stays if autoplay is blocked
+
+// shared cursor-light uniforms (Trend Blue), injected into every glass material
+const U = {uPointer: {value: new THREE.Vector3(9e9, 9e9, 0)}, uGlow: {value: 0}, uS: {value: 1}};
+function glass() {
+  // blue-tinted glass: the film shows through, cooled toward Trend Blue
+  const m = new THREE.MeshPhysicalMaterial({color: 0x9db8ff, transmission: 1, thickness: 36, ior: 1.42, roughness: .3,
+    attenuationColor: new THREE.Color(0x2563FF), attenuationDistance: 70,
+    clearcoat: .7, clearcoatRoughness: .1, specularIntensity: .8, iridescence: .2, iridescenceIOR: 1.3, iridescenceThicknessRange: [250, 650]});
+  m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, U);
+    s.vertexShader = 'varying vec3 vWP;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    s.fragmentShader = 'varying vec3 vWP;\nuniform vec3 uPointer;\nuniform float uGlow;\nuniform float uS;\n' + s.fragmentShader.replace('#include <emissivemap_fragment>',
+      '#include <emissivemap_fragment>\nfloat gd = distance(vWP.xy, uPointer.xy) / (300.0 * uS);\ntotalEmissiveRadiance += vec3(.145, .388, 1.0) * .07 + vec3(.145, .388, 1.0) * .2 * uGlow * exp(-1.6 * gd * gd);');
+  };
+  return m;
+}
+
+// the cut pattern, panel-normalised (x right, y down)
+const FIXED = {TL: [0, 0], TR: [1, 0], BR: [1, 1], BL: [0, 1]};
+const BASE = {tAB: [.22, 0], tBC: [.515, 0], tCE: [.84, 0], bAD: [.34, 1], bDE: [.865, 1], J0: [.385, .72], J1: [.48, .62], J2: [.716, .49]};
+const CELLS = [['TL', 'tAB', 'J0', 'bAD', 'BL'], ['tAB', 'tBC', 'J1', 'J0'], ['tBC', 'tCE', 'J2', 'J1'], ['J0', 'J1', 'J2', 'bDE', 'bAD'], ['tCE', 'TR', 'BR', 'bDE', 'J2']];
+const DRIFT = Object.fromEntries(Object.keys(BASE).map((k, i) => [k, {px: 10 + (i * 7) % 10, py: 12 + (i * 5) % 9, ph: i * 1.7}]));
+
+let rnd = 7; const rand = () => ((rnd = (rnd * 16807) % 2147483647) / 2147483647);
+const pieces = CELLS.map(() => {
+  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), glass());
+  group.add(mesh);
+  const axis = new THREE.Vector3(rand() - .5, rand() - .5, rand() - .5).normalize();
+  return {mesh, c: new THREE.Vector2(), h: 0, v: 0, size: 1, spd: [.6 + rand() * .5, .5 + rand() * .5, .55 + rand() * .45], axis, ang: 2 + rand() * 1.6};
+});
+
+let W, H, S, dist, panel, portrait, cx, cy;
+const toW = (x, y) => [x - W / 2, H / 2 - y];
+function layout() {
+  W = innerWidth; H = innerHeight;
+  renderer.setSize(W, H, false);
+  // camera looks at the block's centre, so the CSS text layer and the glass share one projection
+  panel = {x: block.offsetLeft, y: block.offsetTop, w: block.offsetWidth, h: block.offsetHeight};
+  dist = (H / 2) / Math.tan(THREE.MathUtils.degToRad(15));
+  [cx, cy] = toW(panel.x + panel.w / 2, panel.y + panel.h / 2);
+  camera.aspect = W / H; camera.position.set(cx, cy, dist);
+  camera.setViewOffset(W, H, -cx, cy, W, H); // keep the viewport origin where CSS has it
+  camera.updateProjectionMatrix();
+  group.position.set(cx, cy, 0);
+  stage.style.setProperty('--persp', dist + 'px');
+  stage.style.perspectiveOrigin = `${panel.x + panel.w / 2}px ${panel.y + panel.h / 2}px`;
+  S = panel.w / 1730; U.uS.value = Math.max(S, .35);
+  portrait = panel.h > panel.w * 1.05;
+  // cover the whole viewport at the film's depth (16:9), with room for parallax; on phones keep the billboard (right side) in view
+  const k = (dist + BGZ) / dist, vw = W * k, vh = H * k, pw = Math.max(vw, vh * 16 / 9) * 1.1;
+  bg.scale.set(pw, pw * 9 / 16, 1);
+  const shift = portrait ? Math.max(0, (pw - vw) / 2) * .62 : 0;
+  bg.userData.base = [-cx * BGZ / dist - shift, -cy * BGZ / dist];
+}
+
+function inset(pts, g) {
+  const n = pts.length, L = [];
+  for (let i = 0; i < n; i++) {
+    const a = pts[i], b = pts[(i + 1) % n], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+    L.push([a[0] - dy / l * g, a[1] + dx / l * g, dx, dy]);
+  }
+  return L.map((l2, i) => {
+    const l1 = L[(i - 1 + n) % n], den = l1[2] * l2[3] - l1[3] * l2[2];
+    if (Math.abs(den) < 1e-9) return [l2[0], l2[1]];
+    const t = ((l2[0] - l1[0]) * l2[3] - (l2[1] - l1[1]) * l2[2]) / den;
+    return [l1[0] + l1[2] * t, l1[1] + l1[3] * t];
+  });
+}
+function rounded(pts, r) {
+  const s = new THREE.Shape(), n = pts.length;
+  pts.forEach((p, i) => {
+    const a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n];
+    const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), rr = Math.min(r, la * .45, lb * .45);
+    const p1 = [p[0] + (a[0] - p[0]) / la * rr, p[1] + (a[1] - p[1]) / la * rr], p2 = [p[0] + (b[0] - p[0]) / lb * rr, p[1] + (b[1] - p[1]) / lb * rr];
+    i ? s.lineTo(...p1) : s.moveTo(...p1);
+    s.quadraticCurveTo(p[0], p[1], ...p2);
+  });
+  return s;
+}
+// pts are relative to the block centre (group origin)
+function build(pc, pts) {
+  let area = 0; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; area += p[0] * q[1] - q[0] * p[1]; });
+  if (area < 0) pts = pts.slice().reverse();
+  const bev = 2.6 * S;
+  pts = inset(pts, 7 * S + bev);
+  const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  pc.c.set(cx, cy);
+  pc.size = Math.max(...pts.map(p => Math.hypot(p[0] - cx, p[1] - cy)));
+  const geo = new THREE.ExtrudeGeometry(rounded(pts.map(p => [p[0] - cx, p[1] - cy]), 20 * S),
+    {depth: 13 * S, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 3, curveSegments: 5});
+  pc.mesh.geometry.dispose(); pc.mesh.geometry = geo;
+}
+function cells(t, pn, pa) {
+  const P = {...FIXED};
+  for (const k in BASE) {
+    let [x, y] = BASE[k]; const d = DRIFT[k], J = k[0] === 'J';
+    x += .03 * Math.sin(t * 2 * Math.PI / d.px + d.ph);
+    if (J) y += .05 * Math.sin(t * 2 * Math.PI / d.py + d.ph * 1.3);
+    if (pa > .001) {
+      const dx = x - pn.x, dy = y - pn.y, r = Math.hypot(dx, dy);
+      if (r < .6 && r > 1e-4) { const f = .05 * (1 - r / .6) * pa; x += dx / r * f; if (J) y += dy / r * f; }
+    }
+    P[k] = [x, y];
+  }
+  CELLS.forEach((c, i) => build(pieces[i], c.map(k => {
+    let [x, y] = P[k]; if (portrait) [x, y] = [y, x];
+    return [(x - .5) * panel.w, (.5 - y) * panel.h];
+  })));
+}
+
+// input
+const ptr = {x: 0, y: 0, in: false}, ndc = new THREE.Vector2(), ray = new THREE.Raycaster();
+addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.in = !touch && e.pointerType === 'mouse'; });
+document.addEventListener('pointerleave', () => ptr.in = false);
+addEventListener('blur', () => ptr.in = false);
+addEventListener('resize', layout);
+
+const tilt = {x: 0, y: 0}, start = performance.now();
+let last = start, pa = 0, frame = 0, hovered = -1, wasDone = false;
+const easeOutBack = k => { const c = 1.4; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const q = new THREE.Quaternion(), eul = new THREE.Euler(), local = new THREE.Vector3();
+
+layout();
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const t = now / 1000;
+  const r = hero.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - H)));
+  const done = r.bottom <= 0;
+  if (done && wasDone) { if (!video.paused) video.pause(); return; } // hero scrolled away: stop rendering
+  if (!done && video.paused && !reduce) video.play().catch(() => {});
+  wasDone = done;
+
+  const active = ptr.in && p < .04;
+  pa += ((active ? 1 : 0) - pa) * (1 - Math.exp(-dt / .25));
+  U.uGlow.value = pa;
+  const [wx, wy] = toW(ptr.x, ptr.y); U.uPointer.value.set(wx, wy, 0);
+  const lx = wx - group.position.x, ly = wy - group.position.y;
+
+  const pnx = (ptr.x - panel.x) / panel.w, pny = (ptr.y - panel.y) / panel.h;
+  const sp = Math.min(1, p / .6); // the glass is fully gone by 60% of the hero scroll
+  if (sp < 1 && frame++ % (touch ? 4 : 2) === 0) cells(t, portrait ? {x: pny, y: pnx} : {x: pnx, y: pny}, pa);
+
+  // global tilt: pressed at the pointer
+  const nx = active ? Math.max(-1, Math.min(1, pnx * 2 - 1)) : 0, ny = active ? Math.max(-1, Math.min(1, 1 - pny * 2)) : 0;
+  const k = 1 - Math.exp(-dt / .3);
+  tilt.y += (THREE.MathUtils.degToRad(nx * 7 - 1.2) - tilt.y) * k;
+  tilt.x += (THREE.MathUtils.degToRad(-ny * 5.5 + .8) - tilt.x) * k;
+  group.rotation.set(tilt.x, tilt.y, 0);
+
+  // the film: dimmed behind the glass, full brightness once revealed; drifts against the tilt
+  const lit = .5 + .5 * smooth(.15, .7, p);
+  bgMat.color.setScalar(lit);
+  const [bx, by] = bg.userData.base;
+  bg.position.set(bx - tilt.y * 900 * S, by + tilt.x * 900 * S, -BGZ + p * 140);
+
+  // hover pick
+  hovered = -1;
+  if (active) {
+    ndc.set((ptr.x / W) * 2 - 1, 1 - (ptr.y / H) * 2); ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(pieces.map(p => p.mesh), false)[0];
+    if (hit) hovered = pieces.findIndex(p => p.mesh === hit.object);
+  }
+
+  // load fly-in + scroll shatter
+  const intro = (now - start) / 1000;
+  const se = sp * sp;
+  pieces.forEach((pc, i) => {
+    const acc = 170 * ((hovered === i ? 1 : 0) - pc.h) - 19 * pc.v; pc.v += acc * dt; pc.h += pc.v * dt;
+    const m = pc.mesh, mat = m.material;
+    mat.iridescence = .2 + .5 * Math.max(0, pc.h); mat.envMapIntensity = 1 + .9 * Math.max(0, pc.h);
+    const ki = Math.min(1, Math.max(0, (intro - .05 - i * .05) / 1.1));
+    const s = se + (1 - easeOutBack(ki));
+    m.visible = s < 1.6;
+    local.set(pc.c.x, pc.c.y, 0).normalize();
+    const ox = local.x * pc.spd[0] * 700 * S * s, oy = (local.y * pc.spd[1] * 520 * S - 260 * S) * s - 600 * S * s * s, oz = (420 + pc.spd[2] * 380) * S * s;
+    const dx = Math.max(-1, Math.min(1, (lx - pc.c.x) / pc.size)), dy = Math.max(-1, Math.min(1, (ly - pc.c.y) / pc.size));
+    m.position.set(pc.c.x + ox, pc.c.y + oy, 50 * S * pc.h + oz);
+    eul.set(-dy * .24 * pc.h, dx * .24 * pc.h, 0);
+    m.quaternion.setFromEuler(eul).premultiply(q.setFromAxisAngle(pc.axis, pc.ang * s));
+  });
+
+  // the DOM text rides the same tilt and leaves as the glass breaks; the logo bar stays flat
+  const textZ = 13 * S + 2.6 * S;
+  block.style.transform = `rotateX(${-tilt.x}rad) rotateY(${tilt.y}rad) translateZ(${textZ}px) translateY(${-sp * 90}px)`;
+  block.style.opacity = Math.max(0, 1 - sp * 2.6);
+  block.style.pointerEvents = sp > .3 ? 'none' : '';
+  const rv = smooth(.5, .78, p);
+  reveal.style.opacity = rv; reveal.style.transform = `translateY(${(1 - rv) * 40}px)`;
+  shade.style.opacity = rv;
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
